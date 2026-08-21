@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玄国·黑帝朝 OC捏人问卷</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-light: #e6c98b;
+            --gold-main: #c9a96e;
+            --gold-deep: #8a6d3b;
+            --gold-gradient: linear-gradient(135deg, #e6c98b 0%, #c9a96e 50%, #8a6d3b 100%);
+            --bg-deep: #07070d;
+            --bg-mid: #12121f;
+            --bg-card: rgba(20, 20, 35, 0.6);
+            --text-main: #e8ddc9;
+            --text-sub: #9a8f7a;
+            --border-gold: rgba(201, 169, 110, 0.3);
+            --border-gold-light: rgba(201, 169, 110, 0.5);
+        }
+
+        body {
+            font-family: 'Georgia', 'SimSun', 'STSong', serif;
+            background: 
+                radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0f 60%, #050508 100%);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.9;
+            position: relative;
+        }
+
+        /* 背景暗纹 */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(201, 169, 110, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 70px 20px 50px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        }
+
+        .header::before {
+            content: '玄';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 160px;
+            color: rgba(201, 169, 110, 0.04);
+            font-weight: bold;
+            font-family: 'SimSun', serif;
+            letter-spacing: 0;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(201, 169, 110, 0.15);
+            margin-bottom: 12px;
+            letter-spacing: 12px;
+            font-weight: normal;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-size: 1.15em;
+            color: var(--text-sub);
+            letter-spacing: 6px;
+        }
+
+        /* Lore Section */
+        .lore-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            padding: 35px 40px;
+            margin-bottom: 45px;
+            position: relative;
+            box-shadow: 
+                0 0 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(201, 169, 110, 0.1);
+        }
+
+        .lore-section::before,
+        .lore-section::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--gold-main);
+        }
+
+        .lore-section::before {
+            top: -1px;
+            left: -1px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .lore-section::after {
+            bottom: -1px;
+            right: -1px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .lore-section h2 {
+            color: var(--gold-main);
+            font-size: 1.35em;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-weight: normal;
+        }
+
+        .lore-section p {
+            color: var(--text-sub);
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            text-indent: 2em;
+        }
+
+        .lore-warning {
+            margin-top: 25px;
+            padding: 18px 20px;
+            background: rgba(130, 30, 30, 0.08);
+            border-left: 2px solid #993333;
+            color: #c49090;
+            font-size: 0.9em;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(201, 169, 110, 0.08);
+            position: relative;
+        }
+
+        .section-title {
+            color: var(--gold-main);
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-gold);
+            letter-spacing: 3px;
+            font-weight: normal;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '◆';
+            margin-right: 10px;
+            font-size: 0.8em;
+            vertical-align: middle;
+        }
+
+        .section-desc {
+            color: var(--text-sub);
+            font-size: 0.9em;
+            margin-bottom: 25px;
+            font-style: italic;
+            padding-left: 1em;
+            border-left: 2px solid var(--gold-deep);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            font-size: 1em;
+            letter-spacing: 1px;
+        }
+
+        .form-group .hint {
+            display: block;
+            color: #6b6355;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            color: var(--text-main);
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-main);
+            box-shadow: 0 0 15px rgba(201, 169, 110, 0.15);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        .form-group select option {
+            background: var(--bg-mid);
+            color: var(--text-main);
+        }
+
+        .custom-text-input {
+            margin-top: 12px;
+        }
+
+        /* Radio & Checkbox */
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        .radio-group label:hover, .checkbox-group label:hover {
+            border-color: var(--gold-main);
+            background: rgba(201, 169, 110, 0.08);
+            color: var(--gold-light);
+        }
+
+        .radio-group input:checked + span,
+        .checkbox-group input:checked + span {
+            color: var(--gold-main);
+        }
+
+        /* Attribute System */
+        .attribute-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .attribute-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            padding: 18px;
+            transition: all 0.3s;
+        }
+
+        .attribute-item:hover {
+            border-color: var(--border-gold-light);
+        }
+
+        .attribute-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .attribute-name {
+            color: var(--gold-main);
+            font-size: 1.15em;
+            letter-spacing: 2px;
+        }
+
+        .attribute-value {
+            color: var(--gold-light);
+            font-size: 1.3em;
+            font-weight: bold;
+            min-width: 35px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+        }
+
+        .attribute-desc {
+            color: var(--text-sub);
+            font-size: 0.85em;
+            margin-bottom: 12px;
+        }
+
+        .attribute-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 4px;
+            background: rgba(201, 169, 110, 0.15);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .attribute-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(201, 169, 110, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .attribute-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .points-remaining {
+            text-align: center;
+            padding: 18px;
+            background: rgba(201, 169, 110, 0.06);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            margin-bottom: 25px;
+            font-size: 1.05em;
+            letter-spacing: 1px;
+        }
+
+        .points-remaining .count {
+            color: var(--gold-main);
+            font-size: 1.6em;
+            font-weight: bold;
+            margin: 0 5px;
+            font-family: 'Georgia', serif;
+        }
+
+        .points-remaining.warning .count {
+            color: #b43232;
+        }
+
+        /* Skill System */
+        .skill-category {
+            margin-bottom: 28px;
+        }
+
+        .skill-category h4 {
+            color: var(--gold-main);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 2px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--border-gold);
+        }
+
+        .skill-item span {
+            flex: 1;
+            color: var(--text-sub);
+            font-size: 0.95em;
+        }
+
+        .skill-item input {
+            width: 65px;
+            padding: 5px 8px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        /* Color Picker */
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid transparent;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover {
+            border-color: var(--border-gold-light);
+        }
+
+        .color-option.selected {
+            border-color: var(--gold-main);
+            background: rgba(201, 169, 110, 0.08);
+            box-shadow: 0 0 15px rgba(201, 169, 110, 0.1);
+        }
+
+        .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        .color-option input {
+            display: none;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 50px;
+            font-size: 1.05em;
+            font-family: inherit;
+            border: 1px solid var(--gold-main);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #0a0a0f;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(201, 169, 110, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(201, 169, 110, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold-main);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(201, 169, 110, 0.08);
+        }
+
+        /* Preview Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+            border: 1px solid var(--gold-main);
+            border-radius: 2px;
+            padding: 45px 50px;
+            max-width: 680px;
+            width: 92%;
+            max-height: 88vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 60px rgba(201, 169, 110, 0.15);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.6em;
+            color: var(--gold-main);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--gold-light);
+        }
+
+        .preview-card {
+            text-align: center;
+        }
+
+        .preview-card h2 {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2em;
+            margin-bottom: 8px;
+            letter-spacing: 6px;
+            font-weight: normal;
+        }
+
+        .preview-card .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+            margin: 25px 0;
+        }
+
+        .preview-section {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .preview-section h3 {
+            color: var(--gold-main);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .preview-row {
+            display: flex;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .preview-label {
+            color: var(--text-sub);
+            width: 100px;
+            flex-shrink: 0;
+            font-size: 0.95em;
+        }
+
+        .preview-value {
+            color: var(--text-main);
+            flex: 1;
+            white-space: pre-wrap;
+            font-size: 0.95em;
+        }
+
+        .preview-attributes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .preview-attr {
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+        }
+
+        .preview-attr .attr-name {
+            color: var(--text-sub);
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .preview-attr .attr-value {
+            color: var(--gold-main);
+            font-size: 1.4em;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+        }
+
+        .preview-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            padding: 5px 12px;
+            background: rgba(201, 169, 110, 0.08);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            font-size: 0.85em;
+            color: var(--gold-light);
+        }
+
+        .preview-quote {
+            margin-top: 30px;
+            padding: 18px 22px;
+            background: rgba(201, 169, 110, 0.04);
+            border-left: 2px solid var(--gold-main);
+            font-style: italic;
+            color: var(--text-sub);
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        .modal-btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            padding: 10px 30px;
+            background: transparent;
+            border: 1px solid var(--gold-main);
+            color: var(--gold-main);
+            border-radius: 2px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+        }
+
+        .modal-btn:hover {
+            background: rgba(201, 169, 110, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .attribute-grid,
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+                letter-spacing: 6px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .preview-attributes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-section,
+            .lore-section {
+                padding: 25px 20px;
+            }
+
+            .modal-content {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>玄国·黑帝朝</h1>
+            <p class="subtitle">OC角色创建问卷</p>
+        </header>
+
+        <!-- Lore Section -->
+        <section class="lore-section">
+            <h2>⚠ 世界观导入 ⚠</h2>
+            <p>你即将踏入的世界：公元前314年起，羌戎部族建立的游牧‑农耕二元帝国——玄国（黑帝朝）。</p>
+            <p>核心秘密：星际旅者"琳珂"的飞船坠毁于祁连山与昆仑山之间，其科技以"神迹"之名重塑了整个文明。人类情感在黄金上留下的"量子印记"是星际能源，帝国的一切权力游戏背后都指向这场收割。</p>
+            <p>你可以是朝堂官员、军中将领、西域质子、民间术士、被改造的"奇美拉"、穿越者，甚至是琳珂的造物……</p>
+            <div class="lore-warning">
+                <strong>禁忌：</strong>不要试图理解"天工尺"的原理，不要直视国师的眼睛，不要在永夜年号下谈论"自由"。在玄国，每个人都是一枚棋子。
+            </div>
+        </section>
+
+        <form id="characterForm">
+            <!-- Section 1: Basic Info -->
+            <section class="form-section">
+                <h2 class="section-title">壹 · 身份档案</h2>
+                <p class="section-desc">"在玄国，名字是枷锁，也是护身符。"</p>
+
+                <div class="form-group">
+                    <label for="charName">角色姓名 *</label>
+                    <input type="text" id="charName" required placeholder="请输入角色姓名">
+                </div>
+
+                <div class="form-group">
+                    <label for="alias">字号/别称</label>
+                    <span class="hint">如"殇帝""妖师""镇国将军"等</span>
+                    <input type="text" id="alias" placeholder="字号、绰号、称号">
+                </div>
+
+                <div class="form-group">
+                    <label for="career">身份职业 *</label>
+                    <select id="career" required>
+                        <option value="">——请选择职业——</option>
+                        <optgroup label="▌朝堂系">
+                            <option>丞相（虚衔，仅羌戎血统）</option>
+                            <option>御史大夫（虚衔，仅羌戎血统）</option>
+                            <option>太尉（虚衔，仅羌戎血统）</option>
+                            <option>郎中令（御前侍卫）</option>
+                            <option>卫尉（皇城警戒，仅羌戎血统）</option>
+                            <option>太仆（马政）</option>
+                            <option>廷尉（刑狱）</option>
+                            <option>奉常（宗庙礼仪）</option>
+                            <option>宗正（皇室宗族事务，仅羌戎血统）</option>
+                            <option>治粟内史（财政）</option>
+                            <option>典客（外交）</option>
+                            <option>少府（税务）</option>
+                            <option>郡守</option>
+                            <option>县令</option>
+                            <option>察举士人</option>
+                            <option>殿试进士</option>
+                        </optgroup>
+                        <optgroup label="▌军事系">
+                            <option>监军（仅羌戎血统）</option>
+                            <option>将军</option>
+                            <option>校尉</option>
+                            <option>斥候</option>
+                            <option>弓骑兵</option>
+                            <option>步兵</option>
+                            <option>军师</option>
+                            <option>军需官</option>
+                            <option>奇美拉</option>
+                            <option>刑徒军</option>
+                        </optgroup>
+                        <optgroup label="▌宫廷系">
+                            <option>宦官</option>
+                            <option>宫女</option>
+                            <option>御医</option>
+                            <option>乐师</option>
+                            <option>史官</option>
+                            <option>影卫</option>
+                            <option>绣衣使者</option>
+                            <option>御膳房</option>
+                        </optgroup>
+                        <optgroup label="▌方术系">
+                            <option>方士</option>
+                            <option>巫医</option>
+                            <option>炼丹师</option>
+                            <option>占星师</option>
+                            <option>祭司</option>
+                            <option>萨满</option>
+                            <option>卜者</option>
+                        </optgroup>
+                        <optgroup label="▌民间系">
+                            <option>商人</option>
+                            <option>医者</option>
+                            <option>游侠</option>
+                            <option>猎户</option>
+                            <option>工匠</option>
+                            <option>农夫</option>
+                            <option>乞丐</option>
+                            <option>盗贼</option>
+                            <option>伶人</option>
+                            <option>镖师</option>
+                            <option>仵作</option>
+                            <option>织户</option>
+                            <option>厨师</option>
+                            <option>掌柜</option>
+                            <option>信使</option>
+                            <option>牙人</option>
+                            <option>教坊</option>
+                            <option>勾栏</option>
+                            <option>少爷</option>
+                            <option>小姐</option>
+                            <option>奴隶</option>
+                        </optgroup>
+                        <optgroup label="▌特殊系">
+                            <option>质子</option>
+                            <option>使节</option>
+                            <option>穿越者</option>
+                            <option>神傀营（奇美拉饲养员）</option>
+                            <option>琳珂造物</option>
+                            <option>阿努纳奇（需审核）</option>
+                        </optgroup>
+                        <option value="custom">▌自定义（自行填写）</option>
+                    </select>
+                    <input class="custom-text-input" type="text" id="careerCustom" placeholder="自定义职业，选择【自定义】后填写" style="display:none;">
+                </div>
+
+                <div class="form-group">
+                    <label>性别</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="男"><span>男</span></label>
+                        <label><input type="radio" name="gender" value="女"><span>女</span></label>
+                        <label><input type="radio" name="gender" value="无性别"><span>无性别</span></label>
+                        <label><input type="radio" name="gender" value="custom"><span>自定义</span></label>
+                    </div>
+                    <input class="custom-text-input" type="text" id="genderCustom" placeholder="自定义性别描述" style="display:none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">年龄</label>
+                    <input type="text" id="age" placeholder="角色年龄，非人类可填文字描述">
+                </div>
+
+                <div class="form-group">
+                    <label>血统出身</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="blood" value="羌戎本土"><span>羌戎本土</span></label>
+                        <label><input type="radio" name="blood" value="西域异族"><span>西域异族</span></label>
+                        <label><input type="radio" name="blood" value="中原遗民"><span>中原遗民</span></label>
+                        <label><input type="radio" name="blood" value="奇美拉改造"><span>奇美拉改造</span></label>
+                        <label><input type="radio" name="blood" value="琳珂造物"><span>琳珂造物</span></label>
+                        <label><input type="radio" name="blood" value="custom"><span>自定义</span></label>
+                    </div>
+                    <input class="custom-text-input" type="text" id="bloodCustom" placeholder="自定义血统出身描述" style="display:none;">
+                </div>
+            </section>
+
+            <!-- Section2 外貌形貌 -->
+            <section class="form-section">
+                <h2 class="section-title">贰 · 外貌形貌</h2>
+                <p class="section-desc">"容貌或是天赐的礼物，或是枷锁。"</p>
+
+                <div class="form-group">
+                    <label>发色</label>
+                    <div class="color-options">
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="墨黑">
+                            <span class="color-dot" style="background:#111111;"></span>
+                            <span>墨黑</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="深棕">
+                            <span class="color-dot" style="background:#4b3621;"></span>
+                            <span>深棕</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="银白">
+                            <span class="color-dot" style="background:#dddddd;"></span>
+                            <span>银白</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="赤红">
+                            <span class="color-dot" style="background:#992222;"></span>
+                            <span>赤红</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="暗金">
+                            <span class="color-dot" style="background:#b89040;"></span>
+                            <span>暗金</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="苍蓝">
+                            <span class="color-dot" style="background:#284870;"></span>
+                            <span>苍蓝</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="墨紫">
+                            <span class="color-dot" style="background:#382048;"></span>
+                            <span>墨紫</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="霜灰">
+                            <span class="color-dot" style="background:#777777;"></span>
+                            <span>霜灰</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="hairColor" value="custom">
+                            <span>自定义</span>
+                        </label>
+                    </div>
+                    <input class="custom-text-input" type="text" id="hairColorCustom" placeholder="自定义发色，例如：青灰挑染、半黑半银" style="display:none;">
+                </div>
+
+                <div class="form-group">
+                    <label>瞳色</label>
+                    <div class="color-options">
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="墨褐">
+                            <span class="color-dot" style="background:#3a2818;"></span>
+                            <span>墨褐</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="琥珀金">
+                            <span class="color-dot" style="background:#b48438;"></span>
+                            <span>琥珀金</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="冰蓝">
+                            <span class="color-dot" style="background:#306899;"></span>
+                            <span>冰蓝</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="鸦紫">
+                            <span class="color-dot" style="background:#442860;"></span>
+                            <span>鸦紫</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="猩红">
+                            <span class="color-dot" style="background:#942020;"></span>
+                            <span>猩红</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="玉白（盲眼）">
+                            <span class="color-dot" style="background:#cccccc;"></span>
+                            <span>玉白（盲眼）</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="幽绿">
+                            <span class="color-dot" style="background:#286038;"></span>
+                            <span>幽绿</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="eyeColor" value="custom">
+                            <span>自定义</span>
+                        </label>
+                    </div>
+                    <input class="custom-text-input" type="text" id="eyeColorCustom" placeholder="自定义瞳色，例如：双色瞳孔、碎金流光" style="display:none;">
+                </div>
+
+                <div class="form-group">
+                    <label>肤色</label>
+                    <div class="color-options">
+                        <label class="color-option">
+                            <input type="radio" name="skinColor" value="冷玉白">
+                            <span class="color-dot" style="background:#e8dfd2;"></span>
+                            <span>冷玉白</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="skinColor" value="瓷白">
+                            <span class="color-dot" style="background:#f0e6d8;"></span>
+                            <span>瓷白</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="skinColor" value="麦色">
+                            <span class="color-dot" style="background:#c8a880;"></span>
+                            <span>麦色</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="skinColor" value="古铜">
+                            <span class="color-dot" style="background:#946c44;"></span>
+                            <span>古铜</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="skinColor" value="苍灰（非人类）">
+                            <span class="color-dot" style="background:#999999;"></span>
+                            <span>苍灰（非人类）</span>
+                        </label>
+                        <label class="color-option">
+                            <input type="radio" name="skinColor" value="custom">
+                            <span>自定义</span>
+                        </label>
+                    </div>
+                    <input class="custom-text-input" type="text" id="skinColorCustom" placeholder="自定义肤色描述" style="display:none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="appearanceDesc">整体外貌、特征、伤疤、异状</label>
+                    <textarea id="appearanceDesc" placeholder="身高体态、特殊印记、伤疤、奇美拉异化特征、服饰风格等"></textarea>
+                </div>
+            </section>
+
+            <!-- Section3 六维属性，最大值30 -->
+            <section class="form-section">
+                <h2 class="section-title">叁 · 六维禀赋</h2>
+                <p class="section-desc">每一项范围0‑30，总点数池120点，请合理分配。</p>
+                <div class="points-remaining" id="pointBox">
+                    剩余可分配点数：<span class="count" id="remainPoint">120</span>
+                </div>
+                <div class="attribute-grid">
+                    <div class="attribute-item">
+                        <div class="attribute-header">
+                            <span class="attribute-name">膂力</span>
+                            <span class="attribute-value" data-for="str">0</span>
+                        </div>
+                        <div class="attribute-desc">肉身力量、格斗、负重、近战破坏力</div>
+                        <input class="attribute-slider" type="range" min="0" max="30" value="0" data-attr="str">
+                    </div>
+                    <div class="attribute-item">
+                        <div class="attribute-header">
+                            <span class="attribute-name">智谋</span>
+                            <span class="attribute-value" data-for="int">0</span>
+                        </div>
+                        <div class="attribute-desc">谋略、记忆、洞察、算计、学识</div>
+                        <input class="attribute-slider" type="range" min="0" max="30" value="0" data-attr="int">
+                    </div>
+                    <div class="attribute-item">
+                        <div class="attribute-header">
+                            <span class="attribute-name">魅术</span>
+                            <span class="attribute-value" data-for="cha">0</span>
+                        </div>
+                        <div class="attribute-desc">感染力、交涉、蛊惑、人心笼络</div>
+                        <input class="attribute-slider" type="range" min="0" max="30" value="0" data-attr="cha">
+                    </div>
+                    <div class="attribute-item">
+                        <div class="attribute-header">
+                            <span class="attribute-name">机巧</span>
+                            <span class="attribute-value" data-for="dex">0</span>
+                        </div>
+                        <div class="attribute-desc">身手敏捷、潜行、手艺、器械操作</div>
+                        <input class="attribute-slider" type="range" min="0" max="30" value="0" data-attr="dex">
+                    </div>
+                    <div class="attribute-item">
+                        <div class="attribute-header">
+                            <span class="attribute-name">通灵</span>
+                            <span class="attribute-value" data-for="mag">0</span>
+                        </div>
+                        <div class="attribute-desc">方术、祭祀、感应神迹、精神异象</div>
+                        <input class="attribute-slider" type="range" min="0" max="30" value="0" data-attr="mag">
+                    </div>
+                    <div class="attribute-item">
+                        <div class="attribute-header">
+                            <span class="attribute-name">气运</span>
+                            <span class="attribute-value" data-for="luk">0</span>
+                        </div>
+                        <div class="attribute-desc">际遇、危机逢生、命运权重</div>
+                        <input class="attribute-slider" type="range" min="0" max="30" value="0" data-attr="luk">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section4 技艺专长 -->
+            <section class="form-section">
+                <h2 class="section-title">肆 · 技艺专长</h2>
+                <p class="section-desc">技能等级0‑5，0代表完全不擅长，5代表登峰造极。</p>
+                <div class="skill-category">
+                    <h4>武艺类</h4>
+                    <div class="skill-grid">
+                        <div class="skill-item"><span>近身搏杀</span><input type="number" min="0" max="5" value="0" data-skill="近身搏杀"></div>
+                        <div class="skill-item"><span>骑射</span><input type="number" min="0" max="5" value="0" data-skill="骑射"></div>
+                        <div class="skill-item"><span>长兵</span><input type="number" min="0" max="5" value="0" data-skill="长兵"></div>
+                        <div class="skill-item"><span>短刃</span><input type="number" min="0" max="5" value="0" data-skill="短刃"></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>文术类</h4>
+                    <div class="skill-grid">
+                        <div class="skill-item"><span>经史策论</span><input type="number" min="0" max="5" value="0" data-skill="经史策论"></div>
+                        <div class="skill-item"><span>察言观色</span><input type="number" min="0" max="5" value="0" data-skill="察言观色"></div>
+                        <div class="skill-item"><span>理财吏治</span><input type="number" min="0" max="5" value="0" data-skill="理财吏治"></div>
+                        <div class="skill-item"><span>伪装潜行</span><input type="number" min="0" max="5" value="0" data-skill="伪装潜行"></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>秘术类</h4>
+                    <div class="skill-grid">
+                        <div class="skill-item"><span>占卜星象</span><input type="number" min="0" max="5" value="0" data-skill="占卜星象"></div>
+                        <div class="skill-item"><span>巫祝祭祀</span><input type="number" min="0" max="5" value="0" data-skill="巫祝祭祀"></div>
+                        <div class="skill-item"><span>丹药物理</span><input type="number" min="0" max="5" value="0" data-skill="丹药物理"></div>
+                        <div class="skill-item"><span>奇美拉操控</span><input type="number" min="0" max="5" value="0" data-skill="奇美拉操控"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="specialSkill">其他特殊能力/专属技艺</label>
+                    <textarea id="specialSkill" placeholder="填写角色独有的天赋、诅咒、改造能力，没有可以留空"></textarea>
+                </div>
+            </section>
+
+            <!-- Section5 身世背景 -->
+            <section class="form-section">
+                <h2 class="section-title">伍 · 身世与心性</h2>
+                <p class="section-desc">你的过去铸就了你今日的模样。</p>
+                <div class="form-group">
+                    <label for="backStory">身世过往</label>
+                    <textarea id="backStory" placeholder="出身、重大经历、遭遇、转折点"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="personality">性格与立场</label>
+                    <textarea id="personality" placeholder="性格、行事准则、效忠对象、理想与执念"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="weakness">软肋与缺陷</label>
+                    <textarea id="weakness" placeholder="性格弱点、身体缺陷、心理创伤、致命把柄"></textarea>
+                </div>
+            </section>
+
+            <!-- Section6 人际关系 -->
+            <section class="form-section">
+                <h2 class="section-title">陆 · 人际羁绊</h2>
+                <p class="section-desc">人与人间的牵绊，是枷锁亦是救赎。</p>
+                <div class="form-group">
+                    <label for="relation">重要人物关系</label>
+                    <textarea id="relation" placeholder="亲人、仇敌、知己、上司、下属、爱慕之人等"></textarea>
+                </div>
+            </section>
+
+            <!-- Section7 角色台词 -->
+            <section class="form-section">
+                <h2 class="section-title">柒 · 角色语录</h2>
+                <p class="section-desc">一言，见本心。</p>
+                <div class="form-group">
+                    <label for="quote">代表台词</label>
+                    <textarea id="quote" placeholder="一两句最能代表该角色的话语"></textarea>
+                </div>
+            </section>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" type="button" id="previewBtn">预览角色卡</button>
+                <button class="btn btn-secondary" type="reset">重置表单</button>
+            </div>
+        </form>
+
+        <!-- Modal Preview -->
+        <div class="modal" id="previewModal">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">×</button>
+                <div class="preview-card" id="previewRender">
+                    <!-- JS渲染内容 -->
+                </div>
+                <div class="modal-btn-group">
+                    <button class="modal-btn" id="copyBtn">复制角色卡文本</button>
+                    <button class="modal-btn" id="saveImgBtn">保存为图片</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- 国内稳定CDN，图片渲染库 -->
+<script src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// ============ 工具函数 ============
+function getRadioValue(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '';
+}
+
+// ============ 自定义输入框显隐 ============
+{
+    const careerSel = document.getElementById('career');
+    const careerCus = document.getElementById('careerCustom');
+    careerSel.addEventListener('change', () => {
+        careerCus.style.display = careerSel.value === 'custom' ? 'block' : 'none';
+    });
+
+    const bindCustom = (radioName, inputId) => {
+        document.querySelectorAll(`input[name="${radioName}"]`).forEach(r => {
+            r.addEventListener('change', () => {
+                document.getElementById(inputId).style.display = r.value === 'custom' ? 'block' : 'none';
+            });
+        });
+    };
+
+    bindCustom('gender', 'genderCustom');
+    bindCustom('blood', 'bloodCustom');
+    bindCustom('hairColor', 'hairColorCustom');
+    bindCustom('eyeColor', 'eyeColorCustom');
+    bindCustom('skinColor', 'skinColorCustom');
+
+    // 颜色选中样式
+    document.querySelectorAll('.color-option input').forEach(input => {
+        input.addEventListener('change', function() {
+            const group = this.closest('.color-options');
+            group.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            this.closest('.color-option').classList.add('selected');
+        });
+    });
+}
+
+// ============ 六维点数系统 ============
+const attrMap = { str: '膂力', int: '智谋', cha: '魅术', dex: '机巧', mag: '通灵', luk: '气运' };
+let attrValues = { str: 0, int: 0, cha: 0, dex: 0, mag: 0, luk: 0 };
+
+{
+    const sliders = document.querySelectorAll('.attribute-slider');
+    const remainSpan = document.getElementById('remainPoint');
+    const pointBox = document.getElementById('pointBox');
+    const maxTotal = 120;
+
+    function calcPoint() {
+        let sum = 0;
+        sliders.forEach(s => {
+            const v = Number(s.value);
+            const key = s.dataset.attr;
+            attrValues[key] = v;
+            sum += v;
+            const valDom = document.querySelector(`.attribute-value[data-for="${key}"]`);
+            if (valDom) valDom.textContent = v;
+        });
+        const rem = maxTotal - sum;
+        remainSpan.textContent = rem;
+        pointBox.classList.toggle('warning', rem < 0);
+    }
+
+    sliders.forEach(s => s.addEventListener('input', calcPoint));
+    calcPoint();
+}
+
+// ============ 构建角色数据 ============
+function buildCharacterData() {
+    let career = document.getElementById('career').value;
+    if (career === 'custom') career = document.getElementById('careerCustom').value || '未填写';
+
+    const getCustomValue = (radioName, inputId) => {
+        let v = getRadioValue(radioName);
+        if (v === 'custom') v = document.getElementById(inputId).value || '未填写';
+        return v || '—';
+    };
+
+    const skills = [];
+    document.querySelectorAll('.skill-item input').forEach(i => {
+        const name = i.dataset.skill;
+        const lv = Number(i.value) || 0;
+        if (lv > 0) skills.push({ name, lv });
+    });
+
+    return {
+        name: document.getElementById('charName').value || '无名者',
+        alias: document.getElementById('alias').value || '—',
+        career,
+        gender: getCustomValue('gender', 'genderCustom'),
+        age: document.getElementById('age').value || '—',
+        blood: getCustomValue('blood', 'bloodCustom'),
+        hairColor: getCustomValue('hairColor', 'hairColorCustom'),
+        eyeColor: getCustomValue('eyeColor', 'eyeColorCustom'),
+        skinColor: getCustomValue('skinColor', 'skinColorCustom'),
+        appearance: document.getElementById('appearanceDesc').value || '—',
+        attributes: { ...attrValues },
+        skills,
+        specialSkill: document.getElementById('specialSkill').value || '—',
+        backStory: document.getElementById('backStory').value || '—',
+        personality: document.getElementById('personality').value || '—',
+        weakness: document.getElementById('weakness').value || '—',
+        relation: document.getElementById('relation').value || '—',
+        quote: document.getElementById('quote').value || '—'
+    };
+}
+
+// ============ 渲染预览卡片 ============
+function renderPreview(data) {
+    const attrHtml = Object.entries(data.attributes).map(([key, val]) => `
+        <div class="preview-attr">
+            <div class="attr-name">${attrMap[key]}</div>
+            <div class="attr-value">${val}</div>
+        </div>
+    `).join('');
+
+    const skillHtml = data.skills.length
+        ? data.skills.map(s => `<span class="skill-tag">${s.name} Lv.${s.lv}</span>`).join('')
+        : '<span style="color:#6b6355;">暂无擅长技能</span>';
+
+    return `
+        <h2>${data.name}</h2>
+        <div style="color:#9a8f7a; margin-bottom:10px; letter-spacing:2px;">${data.alias}</div>
+        <div class="divider"></div>
+
+        <div class="preview-section">
+            <h3>【身份档案】</h3>
+            <div class="preview-row"><div class="preview-label">职业</div><div class="preview-value">${data.career}</div></div>
+            <div class="preview-row"><div class="preview-label">性别</div><div class="preview-value">${data.gender}</div></div>
+            <div class="preview-row"><div class="preview-label">年龄</div><div class="preview-value">${data.age}</div></div>
+            <div class="preview-row"><div class="preview-label">血统</div><div class="preview-value">${data.blood}</div></div>
+        </div>
+
+        <div class="preview-section">
+            <h3>【外貌形貌】</h3>
+            <div class="preview-row"><div class="preview-label">发色</div><div class="preview-value">${data.hairColor}</div></div>
+            <div class="preview-row"><div class="preview-label">瞳色</div><div class="preview-value">${data.eyeColor}</div></div>
+            <div class="preview-row"><div class="preview-label">肤色</div><div class="preview-value">${data.skinColor}</div></div>
+            <div class="preview-row" style="margin-top:8px;"><div class="preview-label">特征</div><div class="preview-value">${data.appearance}</div></div>
+        </div>
+
+        <div class="preview-section">
+            <h3>【六维禀赋】</h3>
+            <div class="preview-attributes">${attrHtml}</div>
+        </div>
+
+        <div class="preview-section">
+            <h3>【技艺专长】</h3>
+            <div class="preview-skills">${skillHtml}</div>
+            <div class="preview-row" style="margin-top:12px;"><div class="preview-label">特殊能力</div><div class="preview-value">${data.specialSkill}</div></div>
+        </div>
+
+        <div class="preview-section">
+            <h3>【身世与心性】</h3>
+            <div class="preview-row"><div class="preview-label">过往</div><div class="preview-value">${data.backStory}</div></div>
+            <div class="preview-row"><div class="preview-label">性格</div><div class="preview-value">${data.personality}</div></div>
+            <div class="preview-row"><div class="preview-label">软肋</div><div class="preview-value">${data.weakness}</div></div>
+        </div>
+
+        <div class="preview-section">
+            <h3>【人际羁绊】</h3>
+            <div class="preview-value">${data.relation}</div>
+        </div>
+
+        <div class="preview-quote">${data.quote}</div>
+    `;
+}
+
+// ============ 纯文本格式 ============
+function buildPlainText(data) {
+    const attrText = Object.entries(data.attributes)
+        .map(([k, v]) => `${attrMap[k]}：${v}`).join(' / ');
+    const skillText = data.skills.map(s => `${s.name}Lv.${s.lv}`).join('、') || '无';
+
+    return `【${data.name}】${data.alias && data.alias !== '—' ? '「' + data.alias + '」' : ''}
+职业：${data.career}
+性别：${data.gender}  年龄：${data.age}  血统：${data.blood}
+
+—— 外貌 ——
+发色：${data.hairColor}  瞳色：${data.eyeColor}  肤色：${data.skinColor}
+特征：${data.appearance}
+
+—— 六维 ——
+${attrText}
+
+—— 技艺 ——
+${skillText}
+特殊能力：${data.specialSkill}
+
+—— 身世 ——
+${data.backStory}
+
+—— 性格 ——
+${data.personality}
+
+—— 软肋 ——
+${data.weakness}
+
+—— 人际 ——
+${data.relation}
+
+—— 语录 ——
+「${data.quote}」`;
+}
+
+// ============ 兼容复制 ============
+function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            resolve();
+        } catch (e) {
+            reject(e);
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    });
+}
+
+// ============ 弹窗交互 ============
+{
+    const previewBtn = document.getElementById('previewBtn');
+    const modal = document.getElementById('previewModal');
+    const closeBtn = document.getElementById('modalClose');
+    const renderBox = document.getElementById('previewRender');
+    const copyBtn = document.getElementById('copyBtn');
+    const saveImgBtn = document.getElementById('saveImgBtn');
+
+    previewBtn.addEventListener('click', () => {
+        const data = buildCharacterData();
+        renderBox.innerHTML = renderPreview(data);
+        modal.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', e => {
+        if (e.target === modal) modal.classList.remove('active');
+    });
+
+    // 复制文本
+    copyBtn.addEventListener('click', () => {
+        const data = buildCharacterData();
+        copyText(buildPlainText(data)).then(() => {
+            copyBtn.textContent = '已复制 ✓';
+            setTimeout(() => copyBtn.textContent = '复制角色卡文本', 1500);
+        }).catch(() => {
+            alert('复制失败，请手动选择文本复制');
+        });
+    });
+
+    // 保存图片
+    saveImgBtn.addEventListener('click', () => {
+        if (typeof html2canvas === 'undefined') {
+            alert('图片渲染库加载失败，请检查网络连接后刷新页面重试');
+            return;
+        }
+
+        const target = document.getElementById('previewRender');
+        const originalText = saveImgBtn.textContent;
+        saveImgBtn.textContent = '生成中...';
+
+        html2canvas(target, {
+            backgroundColor: '#12121f',
+            scale: 2,
+            useCORS: true,
+            logging: false
+        }).then(canvas => {
+            const link = document.createElement('a');
+            const data = buildCharacterData();
+            link.download = `${data.name}-玄国角色卡.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            saveImgBtn.textContent = originalText;
+        }).catch(err => {
+            console.error(err);
+            alert('图片生成失败，请重试');
+            saveImgBtn.textContent = originalText;
+        });
+    });
+
+    // 重置表单
+    document.querySelector('form').addEventListener('reset', () => {
+        setTimeout(() => {
+            document.querySelectorAll('.custom-text-input').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+        }, 0);
+    });
+}
+</script>
+
+</body>
+</html>
